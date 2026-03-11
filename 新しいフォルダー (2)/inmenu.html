@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <title>DeviMoniQ café</title>
+<meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bitcount+Prop+Double:wght@300&family=Great+Vibes&family=Kaisei+Opti&family=Stick&display=swap" rel="stylesheet">
+<style>
+    a {
+text-decoration: none;
+}
+     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Share+Tech+Mono&display=swap');
+
+    /* ① 変数 */
+    :root {
+      --bg:    #0a0a0f;
+      --cyan:  #00f5ff;
+      --pink:  #ff00aa;
+      --green: #00ff88;
+      --font:  'Orbitron', monospace;
+      --mono:  'Share Tech Mono', monospace;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: var(--mono);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+        font-family: "Bitcount Prop Double", sans-serif;
+        display:grid;
+    }
+    /* ② メニュー全体の箱 */
+    nav {
+      display:block;
+    flex-direction: column; /* ← これを追加 */
+    gap: 1rem;
+    align-items: center;    /* ← ボタンを中央寄せ */
+    flex-wrap: wrap;
+    justify-content: center;
+    }
+     /* ③ 基本のボタンスタイル */
+    .menu-btn.pink {
+      font-family: var(--font);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: transparent;
+      border: 1px solid var(--cyan);
+      padding: 0.75rem 1.75rem;
+      cursor: pointer;
+        display: block;
+      /* アニメーションを滑らかに */
+      transition: all 0.25s ease;
+      width:100%;
+       
+
+      position: relative;  /* ::after 擬似要素の基準にする */
+      overflow: hidden;    /* はみ出した部分を隠す */
+    }
+
+    /* ④ ホバー時：背景が光る色で塗りつぶされる */
+    .menu-btn:hover {
+      background: var(--cyan);
+      color: var(--bg);
+      box-shadow:
+        0 0 10px var(--cyan),
+        0 0 25px var(--cyan);
+    }
+
+    /* ⑤ アクティブ（クリック中）: ぐっと押し込まれる感じ */
+    .menu-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ⑥ 選択中のボタン専用スタイル */
+    .menu-btn.active {
+      background: var(--cyan);
+      color: var(--bg);
+      box-shadow:
+        0 0 8px var(--cyan),
+        0 0 20px var(--cyan),
+        0 0 40px rgba(0, 245, 255, 0.3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* ⑦ 光のパルスアニメーション */
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 8px var(--cyan), 0 0 20px var(--cyan); }
+      50%       { box-shadow: 0 0 15px var(--cyan), 0 0 40px var(--cyan), 0 0 60px rgba(0,245,255,0.4); }
+    }
+
+    /* ⑧ ボタンの色バリエーション */
+    .menu-btn.pink {
+      color: mediumpurple;
+      border-color: mediumpurple;
+     width:100%;
+    }
+    .menu-btn.pink:hover, .menu-btn.pink.active {
+      background: #712cff;
+      color: var(--bg);
+      box-shadow: 0 0 10px #712cff, 0 0 25px #712cff;
+      animation: pulse-pink 2s ease-in-out infinite;
+    }
+    @keyframes pulse-pink {
+      0%, 100% { box-shadow: 0 0 8px #712cff, 0 0 20px #712cff; }
+      50%       { box-shadow: 0 0 15px #712cff, 0 0 40px #712cff; }
+    }
+    
+    
+  </style>
+</head>
+<body>
+
+  
+    
+    
+  <nav>
+      <div class="cyber-title neontext pulsate">
+        <h1>DeviMoniQ<br>café</h1>
+    </div>  
+      <a href="top.html" target="main"><button class="menu-btn pink"   onclick="select(this)"><li class="acc">TOP</li></button></a>
+      <a href="consept.html" target="main"><button class="menu-btn pink"  onclick="select(this)"><li class="con">CONCEPT</li></button></a>
+      <a href="cast.html" target="main"><button class="menu-btn pink"         onclick="select(this)"><li class="cas">CAST</li></button></a>
+      <a href="menu.html" target="main"><button class="menu-btn pink"         onclick="select(this)"><li class="men">MENU</li></button></a>
+      <a href="kiji.html" target="main"><button class="menu-btn pink"    onclick="select(this)"><li class="kij">ARTICLE</li></button></a>
+      <a href="access.html" target="main"><button class="menu-btn pink"   onclick="select(this)"><li class="acc">ACCESS</li></button></a>
+      
+
+
+  </nav>
+<div>
+    <a href="index.html" target="main"><img src="img/%E5%BA%97%E8%88%97%E3%83%AD%E3%82%B4-2.png" width="200"></a>
+    </div>
+  <script>
+    // クリックしたボタンを「選択中」にする
+    function select(btn) {
+      // 全ボタンから active クラスを外す
+      document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+      // クリックされたボタンに active クラスをつける
+      btn.classList.add('active');
+    }
+  </script>
+
+
+
+
+   
+    
+ 
+    </body>
+</html>
